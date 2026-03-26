@@ -1,10 +1,6 @@
 // Created by Looty9397
 // Genre(s): Woodland, Existential Horror
 
-// If this project were to lose points on anything, I think it would be on these things only.
-// 1. No try/catch blocks. I don't have any since I don't need any; I do not take any direct user input.
-// 2. Perhaps hard to identify story. Its not really well defined due to the variable nature of events.
-
 // --- SETUP FOR EVERYTHING ELSE ---
 
 // Just a container for the buttons
@@ -265,7 +261,7 @@ function clearText () {
 
 // --- FUNCTIONALITY, EVENT LISTENERS, ETC. ---
 
-// Initial text
+// Initial text / screen
 window.addEventListener("load", function () {
     image.src = imageFiles.OS.name + ".png";
     currentImage = "OS";
@@ -277,6 +273,7 @@ window.addEventListener("load", function () {
 // Forward buttons interactions
 buttons.forward.addEventListener("click", function () {
     if (this.innerHTML === "Continue") {
+        // While in the building
         if (stage <= 4) {
             stage += 1;
             buildImage("E");
@@ -286,11 +283,13 @@ buttons.forward.addEventListener("click", function () {
             location.reload();
         }
     } else if (this.innerHTML === "Enter") {
+        // When outside the building
         stage = 1;
         buildImage("E");
         buildText("E");
         buildButtons();
     } else if (this.innerHTML === "Enter the path" || this.innerHTML === "Go straight") {
+        // At any other time
         if (Math.random() < 0.05) {
             buildImage("E");
             buildText("E");
@@ -363,7 +362,7 @@ image.addEventListener("click", function () {
     }
 })
 
-// Minor VFX
+// Minor VFX, just to make it obvious that the image can be clicked
 image.addEventListener("mouseover", function () {
     this.style.width = "525px";
 })
