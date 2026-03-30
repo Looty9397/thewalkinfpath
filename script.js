@@ -259,6 +259,23 @@ function clearText () {
     para.choices.innerHTML = "";
 }
 
+function transition (func = function () {}) { // Neat paragraph VFX
+    buttons.forward.style.display = "none"; // Does not work atm. TODO
+    buttons.left.style.display = "none"; // Should fade the paragraphs out then back in
+    buttons.right.style.display = "none";
+    buttons.stray.style.display = "none";
+    buttons.break.style.display = "none";
+    if (mode === "dark") {
+        document.getElementById("text").style.color = "#222";
+        func();
+        document.getElementById("text").style.color = "#ddd";
+    } else if (mode === "light") {
+        document.getElementById("text").style.color = "#ddd";
+        func();
+        document.getElementById("text").style.color = "#222";
+    }
+}
+
 // --- FUNCTIONALITY, EVENT LISTENERS, ETC. ---
 
 // Initial text / screen
@@ -268,7 +285,7 @@ window.addEventListener("load", function () {
     buttons.forward.style.display = "inline-block";
     para.main.innerHTML = "You stand at the entrance to the Path. The signs in front of you read:";
     para.extra.innerHTML = "\"Those who give up / those led astray / do not survive / another day.\""
-})
+});
 
 // Forward buttons interactions
 buttons.forward.addEventListener("click", function () {
@@ -276,100 +293,96 @@ buttons.forward.addEventListener("click", function () {
         // While in the building
         if (stage <= 4) {
             stage += 1;
-            buildImage("E");
-            buildText("E");
-            buildButtons();
+            transition(function () {buildImage("E"); buildText("E"); buildButtons();});
         } else {
             location.reload();
         }
     } else if (this.innerHTML === "Enter") {
         // When outside the building
         stage = 1;
-        buildImage("E");
-        buildText("E");
-        buildButtons();
+        transition(function () {buildImage("E"); buildText("E"); buildButtons();});
     } else if (this.innerHTML === "Enter the path" || this.innerHTML === "Go straight") {
         // At any other time
         if (Math.random() < 0.05) {
-            buildImage("E");
-            buildText("E");
+            transition(function () {buildImage("E"); buildText("E");});
         } else {
-            buildImage("N");
-            buildText("N");
+            transition(function () {buildImage("N"); buildText("N");});
         }
         buildButtons();
     }
-})
+});
 
 // Left button interactions
 buttons.left.addEventListener("click", function () {
     if (Math.random() < 0.05) {
-        buildImage("E");
-        buildText("E");
+        transition(function () {buildImage("E"); buildText("E");});
     } else {
-        buildImage("N");
-        buildText("N");
+        transition(function () {buildImage("N"); buildText("N");});
     }
     buildButtons();
-})
+});
 
 // Right button interactions
 buttons.right.addEventListener("click", function () {
     if (Math.random() < 0.05) {
-        buildImage("E");
-        buildText("E");
+        transition(function () {buildImage("E"); buildText("E");});
     } else {
-        buildImage("N");
-        buildText("N");
+        transition(function () {buildImage("N"); buildText("N");});
     }
     buildButtons();
-})
+});
 
 // Stray button + ending
 buttons.stray.addEventListener("click", function () {
-    clearText();
-    para.main.innerHTML = choose(text.end.endings.stray);
-    para.extra.innerHTML = "You have reached an ending. Reload the page to play again.";
-    buttons.forward.style.display = "none";
-    buttons.left.style.display = "none";
-    buttons.right.style.display = "none";
-    buttons.stray.style.display = "none";
-    buttons.break.style.display = "none";
-})
+    transition(function () {
+        clearText();
+        para.main.innerHTML = choose(text.end.endings.stray);
+        para.extra.innerHTML = "You have reached an ending. Reload the page to play again.";
+        buttons.forward.style.display = "none";
+        buttons.left.style.display = "none";
+        buttons.right.style.display = "none";
+        buttons.stray.style.display = "none";
+        buttons.break.style.display = "none";
+    });
+});
 
 // Break button + ending
 buttons.break.addEventListener("click", function () {
-    clearText();
-    para.main.innerHTML = choose(text.end.endings.break);
-    para.extra.innerHTML = "You have reached an ending. Reload the page to play again.";
-    buttons.forward.style.display = "none";
-    buttons.left.style.display = "none";
-    buttons.right.style.display = "none";
-    buttons.stray.style.display = "none";
-    buttons.break.style.display = "none";
-})
+    transition(function () {
+        clearText();
+        para.main.innerHTML = choose(text.end.endings.break);
+        para.extra.innerHTML = "You have reached an ending. Reload the page to play again.";
+        buttons.forward.style.display = "none";
+        buttons.left.style.display = "none";
+        buttons.right.style.display = "none";
+        buttons.stray.style.display = "none";
+        buttons.break.style.display = "none";
+    });
+});
 
 // Light/dark mode
 image.addEventListener("click", function () {
     if (mode === "light") {
         document.body.style.backgroundColor = "#222";
         document.body.style.color = "#ddd";
+        document.getElementById("text").style.color = "#ddd";
         mode = "dark";
     } else if (mode === "dark") {
         document.body.style.backgroundColor = "#ddd";
         document.body.style.color = "#222";
+        document.getElementById("text").style.color = "#222";
         mode = "light";
     }
-})
+});
 
 // Minor VFX, just to make it obvious that the image can be clicked
 image.addEventListener("mouseover", function () {
     this.style.width = "525px";
-})
+});
 
 image.addEventListener("mouseout", function () {
     this.style.width = "500px";
-})
+});
 
 // Global button functionality
 for (let i = 0; i < 5; i++) { // 3 event listeners * 5 buttons = 15 total event listeners from this alone
@@ -382,7 +395,7 @@ for (let i = 0; i < 5; i++) { // 3 event listeners * 5 buttons = 15 total event 
             this.style.backgroundColor = "#ddd"; // know how to make it do that, if it is possible.
             this.style.color = "#222";
         }
-    })
+    });
     buttons[btn].addEventListener("mouseout", function () {
         if (mode === "light") {
             this.style.backgroundColor = "#ddd";
@@ -391,9 +404,9 @@ for (let i = 0; i < 5; i++) { // 3 event listeners * 5 buttons = 15 total event 
             this.style.backgroundColor = "#222";
             this.style.color = "#ddd";
         }
-    })
+    });
     buttons[btn].addEventListener("click", function () {
         time += 1;
         document.getElementById("heading").innerHTML = "The Walking Path - Hour " + time;
-    })
+    });
 }
